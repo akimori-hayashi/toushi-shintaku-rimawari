@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: '投資信託 利回り比較・計算ツール',
-  description: '複利＋毎月積立のシミュレーションで複数のファンドを比較できます',
+  title: '副業確定申告 税額簡易シミュレーター',
+  description: '給与収入と副業収入を入力して、おおよその税額と確定申告の必要性を簡単に確認できます',
 };
 
 export default function RootLayout({

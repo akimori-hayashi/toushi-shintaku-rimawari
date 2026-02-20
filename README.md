@@ -1,15 +1,26 @@
-# 投資信託 利回り比較・計算ツール
+# 副業確定申告 税額簡易シミュレーター
 
-複利＋毎月積立シミュレーションで複数のファンドを横並び比較できる Web ツールです。
-Claude AI による日本語解説機能と URL シェア機能を搭載しています。
+給与収入と副業収入を入力して、おおよその税額と確定申告の必要性を手軽に確認できる Web ツールです。
+Claude AI による日本語での個別解説機能を搭載しています。
 
 ## 機能
 
-- 初期投資・毎月積立・運用期間を入力して複数ファンドの将来資産をシミュレーション
-- ファンドを最大 5 本まで比較（ファンド名・年利回り・信託報酬を設定可能）
-- 結果をテーブルと棒グラフで可視化（recharts）
-- Claude API による日本語解説
-- 設定を URL クエリパラメータでシェア
+- 給与収入・副業収入・経費・控除を入力して税額を簡易計算
+- 確定申告が必要かどうかを自動判定（副業所得20万円超で必要）
+- 所得・控除・税額の内訳をカード形式で見やすく表示
+- 副業による追加税負担（概算）と実効税率を表示
+- Claude API による税務の専門家視点での日本語解説
+- アプリURL のクリップボードコピー（シェア機能）
+
+---
+
+## 計算基準
+
+- 給与所得控除：2025年度（国税庁基準）
+- 基礎控除：48万円（合計所得2,400万円以下）
+- 所得税：超過累進税率（5〜45%）
+- 復興特別所得税：所得税 × 2.1%
+- 住民税：課税所得 × 10%
 
 ---
 
@@ -19,7 +30,7 @@ Claude AI による日本語解説機能と URL シェア機能を搭載して�
 
 ```bash
 git clone <your-repo-url>
-cd my-fund-tool
+cd <repo-dir>
 ```
 
 ### 2. 依存パッケージのインストール
@@ -43,6 +54,7 @@ ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxx
 ```
 
 > **注意**: `.env.local` は `.gitignore` に含まれており、Git にコミットされません。
+> API キーを `NEXT_PUBLIC_` プレフィックスで設定すると公開されてしまうため、絶対に付けないでください。
 
 ### 4. 開発サーバーの起動
 
@@ -64,13 +76,13 @@ npm run dev
 
 ### 2. 環境変数の設定（重要）
 
-Vercel のプロジェクト設定 → **Environment Variables** で以下を追加:
+Vercel のプロジェクト設定 → **Settings** → **Environment Variables** で以下を追加:
 
 | 変数名 | 値 |
 |---|---|
-| `ANTHROPIC_API_KEY` | `sk-ant-xxxxxxxxxxxxxxxxxx` |
+| `ANTHROPIC_API_KEY` | `sk-ant-xxxxxxxxxxxxxxxxxx`（実際のキー） |
 
-> `NEXT_PUBLIC_` プレフィックスは **絶対に付けないでください**（API キーが公開されます）。
+> `NEXT_PUBLIC_` プレフィックスは **絶対に付けないでください**（フロントエンドに API キーが露出します）。
 
 ### 3. デプロイ
 
@@ -84,8 +96,16 @@ Vercel のプロジェクト設定 → **Environment Variables** で以下を追
 - [Next.js 14](https://nextjs.org/) (App Router)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
-- [Recharts](https://recharts.org/)
 - [Anthropic Claude API](https://www.anthropic.com/)
+- Vercel デプロイ前提
+
+---
+
+## 免責事項
+
+本ツールは概算シミュレーションを目的としており、計算結果の正確性を保証するものではありません。
+実際の税額・申告方法・控除の適用可否については、必ず税理士または最寄りの税務署にご確認ください。
+本ツールの利用によって生じたいかなる損害についても、開発者は責任を負いません。
 
 ---
 
